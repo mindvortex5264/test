@@ -1,0 +1,48 @@
+{% extends "admin.html" %}
+
+{% block title %}QR کد منو{% endblock %}
+
+{% block content %}
+<style>
+    .qr-container {
+        text-align: center;
+        padding: 2rem;
+    }
+    .qr-container h2 {
+        margin-bottom: 1rem;
+    }
+    .qr-container p {
+        font-size: 1.2rem;
+        color: #555;
+        margin-bottom: 2rem;
+    }
+    .qr-code-img {
+        max-width: 300px;
+        height: auto;
+        border: 5px solid #eee;
+        border-radius: var(--border-radius);
+    }
+    .btn {
+        margin-top: 2rem;
+        padding: 0.8rem 2rem;
+        background-color: var(--accent-color);
+        color: white;
+        text-decoration: none;
+        border-radius: var(--border-radius);
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="qr-container">
+    <h2>QR کد برای منوی شما</h2>
+    <p>این کد را اسکن کنید تا منو را ببینید</p>
+
+    <img src="data:image/png;base64,{{ qr_code_image }}" alt="QR Code" class="qr-code-img">
+
+    <div>
+        <a href="data:image/png;base64,{{ qr_code_image }}" download="menu-qr-code.png" class="btn">
+            دانلود QR کد
+        </a>
+    </div>
+</div>
+{% endblock %}

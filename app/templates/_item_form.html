@@ -1,0 +1,91 @@
+<style>
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+    label {
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+    }
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+        padding: 0.8rem;
+        border: 1px solid #ccc;
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+        font-family: var(--primary-font);
+    }
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+    .btn {
+        padding: 0.8rem 1.5rem;
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-size: 1.1rem;
+    }
+    .btn-secondary {
+        background-color: #6c757d;
+        margin-right: 10px;
+        text-decoration: none;
+    }
+    .current-image {
+        max-width: 150px;
+        margin-top: 1rem;
+        border-radius: var(--border-radius);
+    }
+</style>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="name">نام آیتم (فارسی)</label>
+            <input type="text" id="name" name="name" value="{{ item.name or '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="category">دسته‌بندی</label>
+            <select id="category" name="category_id" required>
+                {% for category in categories %}
+                <option value="{{ category.id }}" {% if item and item.category.id == category.id %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="price">قیمت (به تومان)</label>
+            <input type="number" id="price" name="price" value="{{ item.price or '' }}" required min="0">
+        </div>
+        <div class="form-group">
+            <label for="image">تصویر آیتم</label>
+            <input type="file" id="image" name="image" accept="image/png, image/jpeg, image/webp">
+            {% if item and item.image_filename %}
+                <p>تصویر فعلی:</p>
+                <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" alt="{{ item.name }}" class="current-image">
+            {% endif %}
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="description">توضیحات</label>
+            <textarea id="description" name="description" required>{{ item.description or '' }}</textarea>
+        </div>
+    </div>
+    <br>
+    <button type="submit" class="btn">{{ submit_button_text }}</button>
+    <a href="{{ url_for('admin_manage_items') }}" class="btn btn-secondary">انصراف</a>
+</form>
